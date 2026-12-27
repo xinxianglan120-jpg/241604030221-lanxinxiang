@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>北海 · 三渲二微缩地图</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#bfe0e8;font-family:"Microsoft YaHei","PingFang SC",sans-serif;}
+  #app{position:fixed;inset:0;touch-action:none;}
+  canvas{display:block;touch-action:none;}
+  #hint{position:fixed;left:16px;bottom:14px;background:rgba(20,42,52,.72);color:#eaf6f8;
+    padding:7px 14px;border-radius:999px;font-size:12px;letter-spacing:.06em;pointer-events:none;white-space:nowrap;
+    box-shadow:0 4px 18px rgba(10,30,40,.35);}
+  #tag{position:fixed;pointer-events:none;background:rgba(255,244,214,.95);color:#5a3d16;border:1px solid #c9a35b;
+    border-radius:8px;padding:3px 10px;font-size:13px;font-weight:bold;display:none;z-index:5;transform:translate(14px,-28px);}
+  #endcard{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-8px);opacity:0;transition:all .45s ease;
+    background:rgba(255,250,238,.96);color:#4c3a18;border:2px solid #c9a35b;border-radius:12px;padding:10px 22px;
+    font-size:16px;font-weight:bold;letter-spacing:.06em;pointer-events:none;box-shadow:0 8px 24px rgba(60,40,10,.3);z-index:6;}
+  #endcard.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  #title{position:fixed;left:16px;top:14px;color:#173f4a;pointer-events:none;z-index:5;}
+  #title .t1{font-size:22px;font-weight:bold;letter-spacing:.14em;text-shadow:0 1px 0 rgba(255,255,255,.7);}
+  #title .t2{font-size:12px;letter-spacing:.3em;opacity:.75;margin-top:2px;}
+  #title.night{color:#f2f8ff;-webkit-text-stroke:.45px rgba(8,26,48,.75);text-shadow:0 1px 6px rgba(4,16,36,.95),0 0 14px rgba(170,215,255,.45);}
+  #title.night .t2{opacity:.92;}
+  #fxMarks{position:fixed;inset:0;pointer-events:none;z-index:4;}
+  .fxmark{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;opacity:0;}
+  .fxmark .ring{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,226,146,.95);background:rgba(255,242,190,.12);box-shadow:0 0 9px rgba(255,214,120,.72),inset 0 0 6px rgba(255,246,205,.55);}
+  .fxmark .lbl{font-size:10px;font-weight:600;color:#fff8e2;background:rgba(18,40,54,.74);border:1px solid rgba(255,226,146,.55);border-radius:999px;padding:1px 6px;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.55);}
+  .fxmark.night .ring{border-color:#ffe9ad;box-shadow:0 0 12px rgba(255,224,150,.95),0 0 22px rgba(255,205,110,.45);}
+  .fxmark.night .lbl{background:rgba(12,28,48,.84);border-color:rgba(255,232,170,.78);}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="title"><div class="t1">北 海</div><div class="t2">BEIHAI</div></div>
+<div id="tag"></div>
+<div id="endcard"></div>
+<div id="hint">拖拽环视 · 滚轮缩放 · 点击光圈标记触发交互（火山岛 / 骑楼侨港 / 大士阁南珠 / 海环快艇）</div>
+<div id="gearTip">时间·天气</div>
+<button id="gearBtn" type="button" aria-label="设置" title="设置" aria-expanded="true">⚙</button>
+<script>/*__THREE__*/</script>
+<script>/*__TEX__*/</script>
+<script>/*__MODELS__*/</script>
+<script>/*__AUDIO__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>
